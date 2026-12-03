@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horalis Sundial · Free, open-source screen time limits for Windows and Linux</title>
+  <meta name="description" content="Horalis Sundial is a free, open-source parental control app. Set daily screen time, allowed hours and app limits on your own website, and your kids' Windows and Linux PCs enforce them, with fair warnings and a way to ask for more time.">
+  <meta name="keywords" content="Horalis Sundial, Sundial screen time, parental controls, screen time limits, Windows parental control, Linux parental control, open source, Microsoft Family Safety alternative">
+  <link rel="canonical" href="https://horalis1.github.io/sundial/">
+  <meta name="theme-color" content="#D9480F">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Horalis Sundial">
+  <meta property="og:title" content="Horalis Sundial · Screen time limits your kids can see coming">
+  <meta property="og:description" content="Free, open-source screen time limits for Windows and Linux PCs, managed from a website you host.">
+  <meta property="og:url" content="https://horalis1.github.io/sundial/">
+  <meta property="og:image" content="https://horalis1.github.io/sundial/assets/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/motion.js"></script>
+  <script type="module" src="js/model.js"></script>
+  <script type="module" src="js/sundial.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Horalis Sundial",
+    "alternateName": "Sundial",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11, Linux",
+    "description": "Free, open-source parental control app that enforces screen time limits, allowed hours and app limits on Windows and Linux PCs, managed from a self-hosted website.",
+    "url": "https://horalis1.github.io/sundial/",
+    "downloadUrl": "https://github.com/horalis1/sundial-client/releases/latest",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "author": { "@type": "Person", "name": "horalis1", "url": "https://github.com/horalis1" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#" aria-label="Horalis Sundial"><img src="assets/logo.png" alt="" width="32" height="32"><span class="brand-name"><span class="brand-first">Horalis </span><b>Sundial</b></span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#features" title="Features"><span class="nav-icon i-features" aria-hidden="true"></span><span class="nav-label">Features</span></a>
+        <a href="#screens" title="Screenshots"><span class="nav-icon i-screenshots" aria-hidden="true"></span><span class="nav-label">Screenshots</span></a>
+        <a href="setup.html" title="Set up"><span class="nav-icon i-setup" aria-hidden="true"></span><span class="nav-label">Set up</span></a>
+        <a href="#download" title="Download"><span class="nav-icon i-download" aria-hidden="true"></span><span class="nav-label">Download</span></a>
+        <a href="https://github.com/horalis1/sundial-client" class="nav-github" title="GitHub"><span class="nav-icon i-github" aria-hidden="true"></span><span class="nav-label">GitHub</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Free and open source · Windows and Linux</p>
+          <h1>Screen time limits your kids can see coming.</h1>
+          <p class="lead">Horalis Sundial sets daily screen time, allowed hours and app limits on your kids' PCs. You manage everything from a website you host yourself. Kids get fair warnings, a clear lock screen, and a way to ask you for more time.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://github.com/horalis1/sundial-client/releases/latest">Download for Windows</a>
+            <a class="btn" href="#download">Linux and other downloads</a>
+          </div>
+          <p class="fine">No subscription, no ads, no accounts with us. Your family's data stays on your own server.</p>
+        </div>
+        <div class="hero-dial">
+          <div class="model hero-model" data-sundial="assets/models/sundial.glb">
+            <img class="model-fallback" src="assets/logo.png" alt="" width="256" height="256">
+          </div>
+          <p class="sun-caption" aria-hidden="true">Scroll to move the sun · <b data-sundial-time>12:00 PM</b></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" aria-label="The Sundial parent website">
+      <div class="wrap reveal-stage">
+        <figure class="browser tilt-in" data-scroll-progress="0.15"><span class="dots"><i></i><i></i><i></i></span><img src="assets/shots/home.png" alt="The Sundial parent website: Ava asks for 30 more minutes for a science project, above today's screen time for Ava and Leo" width="1280" height="800"></figure>
+        <div class="model phone-model" data-parallax="0.12" data-model="assets/models/phone.glb" data-screen="assets/shots/phone-home.png" data-rotation="0,-20,0" data-scroll-spin="40">
+          <figure class="phone model-fallback"><img src="assets/shots/phone-home.png" alt="The same website on a phone" width="390" height="844"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="wrap">
+        <h2 class="section-title" data-reveal>Everything a family needs, nothing it doesn't</h2>
+        <p class="section-lead">Sundial works like the screen time controls built into Windows, but you run it yourself, it works on Linux too, and it adds a few things Microsoft's version doesn't have.</p>
+        <div class="features" data-reveal-group>
+          <article data-reveal data-hover-tilt><h3>Daily limits and allowed hours</h3><p>Set how much time each child gets per day, and when. Draw allowed hours on a weekly calendar: drag to add, move or resize blocks. Time is shared across all of a child's PCs.</p></article>
+          <article data-reveal data-hover-tilt><h3>Fair warnings, then a clear lock</h3><p>Reminders at 15, 5 and 1 minute, a 10-second countdown, then a full-screen lock that says why and when screen time comes back. Kids can see what they were doing, but can't use it.</p></article>
+          <article data-reveal data-hover-tilt><h3>Ask for more time</h3><p>From the lock screen or the tray, kids ask for more time with a note. You get a notification on your phone with <b>Approve</b> and <b>Decline</b> right on it, and the PC unlocks within seconds.</p></article>
+          <article data-reveal data-hover-tilt><h3>App and game limits</h3><p>Give a game its own daily limit, block it, always allow it, or only allow it at certain hours. For example, Minecraft only from 4 to 7 PM on school days.</p></article>
+          <article data-reveal data-hover-tilt><h3>One-time unlock codes</h3><p>Away from your phone's browser? Make an 8-digit code on the website and read it to your child. It works once, until midnight, even if their PC is offline.</p></article>
+          <article data-reveal data-hover-tilt><h3>Weekly report</h3><p>Every Sunday evening: each child's screen time, the change from last week, their most-used apps, and how often they hit their limit or asked for more.</p></article>
+          <article data-reveal data-hover-tilt><h3>Windows and Linux</h3><p>An installer for Windows 10 and 11, and <code>.deb</code>, <code>.pacman</code> and AppImage packages for Ubuntu- and Arch-based Linux, with any desktop.</p></article>
+          <article data-reveal data-hover-tilt><h3>Your server, your data</h3><p>The parent website runs on a free hosting plan you control. Sundial never records screenshots, keystrokes or browsing history.</p></article>
+          <article data-reveal data-hover-tilt><h3>Hard to get around</h3><p>It starts at every sign-in, restarts itself if it's closed, has no Quit button, keeps working offline, and ignores changes to the PC's clock.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens" class="section alt">
+      <div class="wrap">
+        <h2 class="section-title" data-reveal>See it in action</h2>
+        <p class="section-lead" data-reveal>Everything a parent does happens on one website, from any phone or computer.</p>
+      </div>
+      <div class="wrap story" data-story>
+        <div class="story-steps">
+          <div class="story-step"><h3>Requests come first</h3><p>When your child asks for more time, it's the first thing you see, with their note. Approve the amount they asked for, pick another, or decline. Below it: each child's time left today and the last 7 days.</p><img class="story-inline" src="assets/shots/home.png" alt="" loading="lazy" width="1280" height="800"></div>
+          <div class="story-step"><h3>Draw the hours on a calendar</h3><p>Blue blocks are allowed, everything else is off limits. Switch the calendar to any app to give it its own hours. Here, Minecraft is only allowed after school, and during the day on weekends.</p><img class="story-inline" src="assets/shots/app-hours.png" alt="" loading="lazy" width="1280" height="800"></div>
+          <div class="story-step"><h3>A report every week</h3><p>Total screen time with the change from the week before, each day against its limit, the most-used apps, and how often they asked for more. It arrives on your phone every Sunday evening.</p><img class="story-inline" src="assets/shots/report.png" alt="" loading="lazy" width="1280" height="800"></div>
+          <div class="story-step"><h3>Unlock codes for when you're away</h3><p>Make a one-time code and read it out over the phone. It unlocks any of that child's PCs once, until midnight, even when the PC is offline.</p><img class="story-inline" src="assets/shots/unlock-code.png" alt="" loading="lazy" width="1280" height="800"></div>
+        </div>
+        <div class="story-stage" aria-hidden="true">
+          <div class="browser story-frame"><span class="dots"><i></i><i></i><i></i></span>
+            <div class="story-shots">
+              <img class="story-shot" src="assets/shots/home.png" alt="" width="1280" height="800">
+              <img class="story-shot" src="assets/shots/app-hours.png" alt="" loading="lazy" width="1280" height="800">
+              <img class="story-shot" src="assets/shots/report.png" alt="" loading="lazy" width="1280" height="800">
+              <img class="story-shot" src="assets/shots/unlock-code.png" alt="" loading="lazy" width="1280" height="800">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap kid-pc">
+        <div class="kid-pc-text" data-reveal>
+          <h3>On your child's PC</h3>
+          <p>When time is up, the screen says so plainly and shows when it comes back. Kids can ask for more time, enter a code you gave them, or have you type the parent PIN. They pick their own lock screen color, and can see a picture of where they left off.</p>
+        </div>
+        <div class="model pc-model" data-model="assets/models/pc.glb" data-screen="assets/shots/lock.png" data-rotation="6,-18,0" data-scroll-spin="50">
+          <figure class="screen model-fallback tilt-in" data-scroll-progress="0.3"><img src="assets/shots/lock.png" alt="The Sundial lock screen: Time's up. Ava asked for 30 more minutes, and a picture of the drawing she left open" loading="lazy" width="1440" height="900"></figure>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="trio" data-reveal-group>
+          <figure data-reveal><img src="assets/shots/tray.png" alt="The Sundial tray window showing 48 minutes left today" loading="lazy" width="376" height="640"><figcaption>The tray window shows time left and the most-used apps.</figcaption></figure>
+          <figure data-reveal><img src="assets/shots/tray-settings.png" alt="Sundial settings on the child's PC: lock screen color, theme, and the where-I-left-off picture" loading="lazy" width="376" height="640"><figcaption>Kids choose their lock screen color and theme.</figcaption></figure>
+          <figure data-reveal class="small"><img src="assets/shots/countdown.png" alt="A Sundial notification counting down: screen time ends in 9 seconds" loading="lazy" width="380" height="104"><figcaption>A countdown appears for the last 10 seconds.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="wrap">
+        <h2 class="section-title" data-reveal>How it works</h2>
+        <ol class="steps" data-reveal-group>
+          <li data-reveal><h3>Host the parent website</h3><p>Deploy <a href="https://github.com/horalis1/sundial-server">sundial-server</a> to a free Render web service with a free Neon database. It takes about ten minutes, and the guide walks you through it.</p></li>
+          <li data-reveal><h3>Install Sundial on each child's PC</h3><p>Run the installer on Windows, or install the package on Linux, with an administrator account. Give your child a standard account so they can't remove it.</p></li>
+          <li data-reveal><h3>Pair it with a code</h3><p>On the website, choose <b>Add a device</b> to get a 6-digit code and type it on the PC. Limits start working right away.</p></li>
+        </ol>
+        <p class="steps-more" data-reveal><a class="btn primary" href="setup.html">Read the setup guide</a> <a class="btn" href="setup.html#client">Just install on a PC</a></p>
+      </div>
+    </section>
+
+    <section id="download" class="section alt">
+      <div class="wrap">
+        <h2 class="section-title" data-reveal>Download</h2>
+        <p class="section-lead">All files are on the <a href="https://github.com/horalis1/sundial-client/releases/latest">latest release</a> page. You'll also need the parent website; see the <a href="setup.html">setup guide</a>.</p>
+        <div class="downloads" data-reveal-group>
+          <a data-reveal data-hover-tilt class="dl" href="https://github.com/horalis1/sundial-client/releases/latest"><b>Windows 10 and 11</b><span>Sundial-Setup-&lt;version&gt;.exe</span></a>
+          <a data-reveal data-hover-tilt class="dl" href="https://github.com/horalis1/sundial-client/releases/latest"><b>Ubuntu, Mint, Pop!_OS, Debian</b><span>Sundial-&lt;version&gt;-amd64.deb</span></a>
+          <a data-reveal data-hover-tilt class="dl" href="https://github.com/horalis1/sundial-client/releases/latest"><b>Arch, Manjaro, EndeavourOS</b><span>Sundial-&lt;version&gt;-x64.pacman</span></a>
+          <a data-reveal data-hover-tilt class="dl" href="https://github.com/horalis1/sundial-client/releases/latest"><b>Other Linux</b><span>Sundial-&lt;version&gt;-x86_64.AppImage</span></a>
+        </div>
+        <p class="fine">Windows may say "Windows protected your PC" because the installer isn't signed yet. Click <b>More info → Run anyway</b>. On Linux, time limits for single apps need an X11 session; see <a href="https://github.com/horalis1/sundial-client/blob/main/LINUX.md">the Linux guide</a>.</p>
+      </div>
+    </section>
+
+    <section id="privacy" class="section">
+      <div class="wrap narrow">
+        <h2 class="section-title" data-reveal>Privacy</h2>
+        <p>Sundial will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.</p>
+        <p>A parent installs Sundial and pairs it with a Sundial server they choose. The PC only talks to that server, and sends:</p>
+        <ul>
+          <li>daily screen time totals, and time per app</li>
+          <li>the names and icons of apps that were used</li>
+          <li>requests for more time, with the note the child typed</li>
+          <li>the device's name, the Sundial version and platform, and whether the PC's clock or time zone looks changed</li>
+          <li>which one-time unlock codes were used</li>
+        </ul>
+        <p>It never sends screenshots, keystrokes, window contents or browsing history. The "where you left off" picture stays in memory on the PC and is deleted when the PC unlocks. The parent who runs the server controls the data on it, and nothing is sent to the Sundial authors.</p>
+      </div>
+    </section>
+
+    <section id="code-signing-policy" class="section alt">
+      <div class="wrap narrow">
+        <h2 class="section-title" data-reveal>Code signing policy</h2>
+        <p>Windows releases are built on GitHub Actions directly from the tagged source in the <a href="https://github.com/horalis1/sundial-client">sundial-client</a> repository, by its <a href="https://github.com/horalis1/sundial-client/blob/main/.github/workflows/release.yml">Release workflow</a>. Nothing is built on a personal computer. Sundial is applying to the <a href="https://signpath.org/">SignPath Foundation</a> for free code signing for open-source projects. Until that's approved, the Windows installer is unsigned.</p>
+        <p>Once approved: free code signing provided by <a href="https://about.signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.</p>
+        <table class="roles">
+          <tr><th>Committers and reviewers</th><td><a href="https://github.com/horalis1">horalis1</a></td></tr>
+          <tr><th>Approvers</th><td><a href="https://github.com/horalis1">horalis1</a></td></tr>
+        </table>
+        <p>Every signing request is approved by hand before a signed installer is published. All team members use multi-factor authentication on GitHub and SignPath. The full policy is in <a href="https://github.com/horalis1/sundial-client/blob/main/CODE_SIGNING_POLICY.md">CODE_SIGNING_POLICY.md</a>, and the privacy policy is <a href="#privacy">above</a>.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="wrap narrow">
+        <h2 class="section-title" data-reveal>Questions</h2>
+        <details><summary>Is it really free?</summary><p>Yes. Sundial is open source, under the GPL 3.0 (the app) and AGPL 3.0 (the parent website). The parent website runs on free plans from Render and Neon. There's nothing to buy and no account with us.</p></details>
+        <details><summary>Does it work on Mac, ChromeOS or phones?</summary><p>The app runs on Windows 10 and 11, and on Ubuntu- and Arch-based Linux. The parent website works in any browser, including on phones.</p></details>
+        <details><summary>What if the internet is down?</summary><p>The PC keeps enforcing the last rules it received, and catches up when it's back online. Unlock codes and the parent PIN work offline too.</p></details>
+        <details><summary>Can my child just close or uninstall it?</summary><p>Not from a standard (non-administrator) account. There's no Quit button, it restarts itself if it's ended, and it starts at every sign-in. Changing the PC's clock doesn't give extra time.</p></details>
+        <details><summary>How is it different from Microsoft Family Safety?</summary><p>You host it, so there are no Microsoft accounts for your kids. It also works on Linux, has one-time unlock codes, allowed hours for single apps, and a 10-second countdown before the lock.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <div class="sundial-dock" aria-hidden="true"><div class="sundial-dock-canvas"></div><span data-sundial-time>12:00 PM</span></div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div class="brand small"><img src="assets/logo.png" alt="" width="24" height="24"><span>Horalis <b>Sundial</b></span></div>
+      <p>Free and open source. App: <a href="https://github.com/horalis1/sundial-client">sundial-client</a> (GPL 3.0) · Website: <a href="https://github.com/horalis1/sundial-server">sundial-server</a> (AGPL 3.0) · <a href="#privacy">Privacy</a> · <a href="#code-signing-policy">Code signing policy</a></p>
+      <p class="fine">© 2026 horalis1 · Pattern in the lock screen picture from <a href="https://pattern.monster/">pattern.monster</a> (MIT license)</p>
+    </div>
+  </footer>
+</body>
+</html>

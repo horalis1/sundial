@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up Horalis Sundial · Parent website and kids' PCs</title>
+  <meta name="description" content="Step-by-step setup for Horalis Sundial: host the parent website for free on Render and Neon, then install Sundial on your kids' Windows and Linux PCs and pair them with a code.">
+  <link rel="canonical" href="https://horalis1.github.io/sundial/setup.html">
+  <meta name="theme-color" content="#D9480F">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Horalis Sundial">
+  <meta property="og:title" content="Set up Horalis Sundial">
+  <meta property="og:description" content="Host the parent website for free, then install Sundial on your kids' Windows and Linux PCs.">
+  <meta property="og:url" content="https://horalis1.github.io/sundial/setup.html">
+  <meta property="og:image" content="https://horalis1.github.io/sundial/assets/banner.png">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/setup.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="index.html" aria-label="Horalis Sundial"><img src="assets/logo.png" alt="" width="32" height="32"><span class="brand-name"><span class="brand-first">Horalis </span><b>Sundial</b></span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#features" title="Features"><span class="nav-icon i-features" aria-hidden="true"></span><span class="nav-label">Features</span></a>
+        <a href="index.html#screens" title="Screenshots"><span class="nav-icon i-screenshots" aria-hidden="true"></span><span class="nav-label">Screenshots</span></a>
+        <a href="setup.html" title="Set up" aria-current="page"><span class="nav-icon i-setup" aria-hidden="true"></span><span class="nav-label">Set up</span></a>
+        <a href="index.html#download" title="Download"><span class="nav-icon i-download" aria-hidden="true"></span><span class="nav-label">Download</span></a>
+        <a href="https://github.com/horalis1/sundial-client" class="nav-github" title="GitHub"><span class="nav-icon i-github" aria-hidden="true"></span><span class="nav-label">GitHub</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="setup">
+    <div class="wrap narrow">
+      <h1 class="setup-title">Set up Sundial</h1>
+      <p class="section-lead">There are two parts: the parent website, which you host once for the whole family, and the Sundial app on each child's PC. Most families are done in about 20 minutes, and everything is free.</p>
+
+      <div class="tabs-big" role="tablist" aria-label="Setup parts" data-tabs="main">
+        <a role="tab" id="tab-server" href="#server" aria-controls="server"><span class="step-num">1</span><span><b>Parent website</b><small>Host it once, free</small></span></a>
+        <a role="tab" id="tab-client" href="#client" aria-controls="client"><span class="step-num">2</span><span><b>Kids' PCs</b><small>Windows or Linux</small></span></a>
+      </div>
+
+      <section id="server" class="tab-panel" role="tabpanel" aria-labelledby="tab-server" tabindex="-1">
+        <h2>Host the parent website</h2>
+        <p>The parent website is where you set limits and answer requests. It runs on a free <a href="https://render.com">Render</a> web service, with your family's data in a free <a href="https://neon.com">Neon</a> database. Both need a free account, and you'll need a <a href="https://github.com/signup">GitHub</a> account too.</p>
+
+        <ol class="guide">
+          <li>
+            <h3>Copy the server to your GitHub</h3>
+            <p>Open <a href="https://github.com/horalis1/sundial-server">sundial-server</a> and click <b>Fork</b>, then <b>Create fork</b>. Render deploys from your own copy, and you can update it later with <b>Sync fork</b>.</p>
+          </li>
+          <li>
+            <h3>Create the database</h3>
+            <p>Sign up at <a href="https://neon.com">neon.com</a>, create a project, and copy its <b>connection string</b>. It looks like this:</p>
+            <div class="code"><code>postgresql://user:password@ep-something.neon.tech/neondb?sslmode=require</code></div>
+          </li>
+          <li>
+            <h3>Create the web service</h3>
+            <p>Sign up at <a href="https://render.com">render.com</a> and choose <b>New → Blueprint</b>. Connect your GitHub account and pick your <b>sundial-server</b> fork. Render reads its settings file and sets everything up.</p>
+          </li>
+          <li>
+            <h3>Fill in the database setting</h3>
+            <p>When Render asks for <code>DATABASE_URL</code>, paste the Neon connection string. The sign-in secret, <code>SESSION_SECRET</code>, is generated for you.</p>
+          </li>
+          <li>
+            <h3>Open your website</h3>
+            <p>The first deploy takes a few minutes. Then open the address Render shows, like <code>https://your-sundial.onrender.com</code>, choose <b>Create an account</b>, and sign up.</p>
+          </li>
+          <li>
+            <h3>Close sign-ups</h3>
+            <p>In Render, open the service, go to <b>Environment</b>, set <code>ALLOW_SIGNUP</code> to <code>false</code> and save. Otherwise anyone who finds your address could make an account on your server. Your account keeps working.</p>
+          </li>
+          <li>
+            <h3>Add your children</h3>
+            <p>On the website, add each child and set their schedule. Then go to <a href="#client">the kids' PCs</a>.</p>
+          </li>
+        </ol>
+
+        <div class="tip">
+          <h3>Get requests on your phone</h3>
+          <p>Open your website on your phone, then go to <b>Settings → Notifications → Turn on for this device</b>. On iPhone and iPad, first tap <b>Share → Add to Home Screen</b>, and open Sundial from the new icon.</p>
+        </div>
+
+        <details class="more">
+          <summary>Good to know about the free plan</summary>
+          <p>Render's free service sleeps after about 15 minutes without visitors, and the next visit takes up to a minute to wake it. Kids' PCs keep enforcing their rules while it sleeps, and they keep it awake while they're in use.</p>
+        </details>
+        <details class="more">
+          <summary>Run it on your own computer instead</summary>
+          <p>Install <a href="https://nodejs.org">Node.js</a> 20 or newer, download <a href="https://github.com/horalis1/sundial-server">sundial-server</a>, and in its folder run:</p>
+          <div class="code"><code>npm install
+npm run dev</code></div>
+          <p>Open <code>http://localhost:3000</code>. Kids' PCs on the same network can use your computer's local address, like <code>http://192.0.2.1:3000</code>, if you allow Node.js through the firewall. Your computer has to stay on for requests and syncing to work.</p>
+        </details>
+
+        <p class="next"><a class="btn primary" href="#client">Next: the kids' PCs →</a></p>
+      </section>
+
+      <section id="client" class="tab-panel" role="tabpanel" aria-labelledby="tab-client" tabindex="-1">
+        <h2>Install Sundial on each child's PC</h2>
+        <p>Do this once per PC, with an administrator password to hand. You'll also need the parent website from <a href="#server">step 1</a>.</p>
+
+        <div class="tip">
+          <h3>First: give your child a standard account</h3>
+          <p>Sundial is hard to get around only if your child isn't an administrator. On Windows, check under <b>Settings → Accounts → Family &amp; other users</b>. On Linux, make sure their account type is <b>Standard</b> and they aren't in the <code>sudo</code> or <code>wheel</code> group.</p>
+        </div>
+
+        <div class="tabs-small" role="tablist" aria-label="Operating system" data-tabs="os">
+          <a role="tab" id="tab-windows" href="#windows" aria-controls="windows">Windows</a>
+          <a role="tab" id="tab-linux" href="#linux" aria-controls="linux">Linux</a>
+        </div>
+
+        <div id="windows" class="tab-panel" role="tabpanel" aria-labelledby="tab-windows" tabindex="-1">
+          <ol class="guide">
+            <li>
+              <h3>Download the installer</h3>
+              <p>Get <code>Sundial-Setup-&lt;version&gt;.exe</code> from the <a href="https://github.com/horalis1/sundial-client/releases/latest">latest release</a>. It works on Windows 10 and 11.</p>
+            </li>
+            <li>
+              <h3>Run it while signed in as your child</h3>
+              <p>Sign in to Windows with your child's account, run the installer, and enter an administrator password when Windows asks.</p>
+              <p class="note">If Windows says <i>"Windows protected your PC"</i>, click <b>More info → Run anyway</b>. The installer isn't signed yet.</p>
+            </li>
+            <li>
+              <h3>Pair the PC</h3>
+              <p>A setup window opens when the installer finishes. Fill in:</p>
+              <ul>
+                <li><b>Server address:</b> your website, like <code>https://your-sundial.onrender.com</code></li>
+                <li><b>Pairing code:</b> on the website, open your child's <b>Devices</b> tab and choose <b>Add a device</b>. The code works once and lasts 15 minutes.</li>
+                <li><b>Name for this PC:</b> what the website calls it</li>
+              </ul>
+              <p>Click <b>Pair this PC</b>. If the website was asleep, the first pairing can take up to a minute.</p>
+            </li>
+            <li>
+              <h3>That's it</h3>
+              <p>Sundial now lives in the system tray and starts at every sign-in. If more than one child uses the PC, sign in as each of them and pair again. The app is already installed.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div id="linux" class="tab-panel" role="tabpanel" aria-labelledby="tab-linux" tabindex="-1">
+          <ol class="guide">
+            <li>
+              <h3>Install the package for your Linux</h3>
+              <p>Download it from the <a href="https://github.com/horalis1/sundial-client/releases/latest">latest release</a>, then install it from a terminal in the download folder.</p>
+              <p class="label">Ubuntu, Linux Mint, Pop!_OS, Zorin, elementary, Debian</p>
+              <div class="code"><code>sudo apt install ./Sundial-&lt;version&gt;-amd64.deb</code></div>
+              <p class="label">Arch, Manjaro, EndeavourOS, Garuda, CachyOS</p>
+              <div class="code"><code>sudo pacman -U Sundial-&lt;version&gt;-x64.pacman</code></div>
+              <p>Replace <code>&lt;version&gt;</code> with the version you downloaded. The package starts Sundial at every sign-in for every account.</p>
+            </li>
+            <li>
+              <h3>Sign in as your child and pair</h3>
+              <p>Sundial opens and asks for the server address and a pairing code. Get the code on the website under your child's <b>Devices → Add a device</b>.</p>
+            </li>
+            <li>
+              <h3>Use an X11 session for app limits</h3>
+              <p>Screen time limits, the lock screen and blocked apps work everywhere. Time limits for single apps need an X11 session: at the sign-in screen, choose the session ending in <b>on Xorg</b> or <b>(X11)</b>, like <i>Ubuntu on Xorg</i>. Xfce, Cinnamon, MATE, LXQt and i3 use X11 already.</p>
+            </li>
+            <li>
+              <h3>Check the tray icon on GNOME</h3>
+              <p>GNOME needs the <i>AppIndicator</i> extension to show Sundial's icon. Ubuntu has it already. Elsewhere, install <i>AppIndicator and KStatusNotifierItem Support</i> from the Extensions app.</p>
+            </li>
+          </ol>
+          <details class="more">
+            <summary>Other Linux: the AppImage</summary>
+            <p>The AppImage needs no installation, but it's also the easiest to remove, so use a package on a child's PC when you can.</p>
+            <div class="code"><code>chmod +x Sundial-&lt;version&gt;-x86_64.AppImage
+./Sundial-&lt;version&gt;-x86_64.AppImage</code></div>
+            <p>It adds itself to the child's startup apps the first time it runs. On Ubuntu 24.04 and newer, if it closes right away, add <code>--no-sandbox</code> or use the <code>.deb</code> package. More in the <a href="https://github.com/horalis1/sundial-client/blob/main/LINUX.md">Linux guide</a>.</p>
+          </details>
+        </div>
+
+        <div class="done">
+          <h3>You're set</h3>
+          <p>Back on the website, you'll see each PC under <b>Devices</b>. A few things worth doing next:</p>
+          <ul>
+            <li>Set a <b>parent PIN</b> in <b>Settings</b>. It unlocks any PC, even offline.</li>
+            <li>Draw allowed hours on the <b>schedule calendar</b>, for screen time and for single games.</li>
+            <li>Turn on <b>phone notifications</b> so you can approve requests from anywhere.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div class="brand small"><img src="assets/logo.png" alt="" width="24" height="24"><span>Horalis <b>Sundial</b></span></div>
+      <p>Free and open source. App: <a href="https://github.com/horalis1/sundial-client">sundial-client</a> (GPL 3.0) · Website: <a href="https://github.com/horalis1/sundial-server">sundial-server</a> (AGPL 3.0) · <a href="index.html#privacy">Privacy</a> · <a href="index.html#code-signing-policy">Code signing policy</a></p>
+      <p class="fine">© 2026 horalis1</p>
+    </div>
+  </footer>
+</body>
+</html>
